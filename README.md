@@ -8,10 +8,10 @@ an interactive busybox shell.
 Delivery goes over **FEL** (USB) and is **write-free** throughout: nothing is written
 to NOR or SD, and a power cycle returns the board to its factory Tina Linux.
 
-The kernel change is **2 files, 25 added lines**. The device tree is **77 substantive
+The kernel is **unmodified upstream**. The device tree is **77 substantive
 lines across 12 nodes** (the vendor's `passed.dts` is 2472 lines). The kernel config is
-expressed as a **117-line defconfig**. Those three things plus the A27 wake-up
-sequence are the entire port.
+expressed as a **117-line defconfig**. Those two files, the OpenSBI patch and the A27
+wake-up sequence are the entire port.
 
 The full development write-up, including the dead ends and the reasoning behind each
 decision, is here: <https://hackmd.io/_WsFDR1QTGmC79huqfH6xA?view>
