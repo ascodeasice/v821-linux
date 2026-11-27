@@ -206,6 +206,39 @@ that power cycle wedges the E907 (`xfel` then fails with `usb bulk send error` a
 device drops off the bus until it is replugged). `felcpux.py` runs `xfel ddr` first;
 anything else that touches DRAM must do the same.
 
+### Repeating the boot: `scripts/fel_loop.py`
+
+To measure how often a boot reaches init, `scripts/fel_loop.py` runs `felcpux.py` for
+N rounds without anyone touching the board. Each round it makes sure the board is in FEL
+(`xfel version` reports V821; if the board fell back to the stock Tina and shows up in
+`adb`, it runs `adb shell reboot efex`), optionally resets the whole SoC first (writes
+`0x429b0001` to `0x4a0001d0`, `xfel reset`, then writes `0x429b0000` back), runs
+`felcpux.py`, and records whether `Run /init` showed up
+in the serial log or in `__log_buf` read back over xfel. With a serial port the verdict
+comes from the serial log, and DRAM is not touched until `felcpux.py` has run `xfel ddr`
+(the `__log_buf` dump afterwards is saved for diagnosis only). Without a serial port it
+opens a fake pty pair with `socat`, runs `xfel ddr` itself, clears `__log_buf`, runs
+`felcpux.py`, waits `--boot-wait` seconds (default 20) for Linux to get to init, and
+judges from `__log_buf` alone. On exit, including Ctrl-C, SIGTERM and SIGHUP, it writes the
+boot flag back to its clear value if the board is in FEL. If it is interrupted right after a
+reset, it first waits `--reset-wait` seconds (default 15) for the board to come back.
+
+```sh
+make boot-loop ROUNDS=10
+# or, directly:
+python3 scripts/fel_loop.py --rounds 10 --clean-reset on-fail
+```
+
+It needs the board in FEL or reachable over adb, and stops if it is neither (exit 2).
+It also stops after `--max-fail-streak` (default 3) failed rounds in a row (exit 1).
+Exit status is 0 when every round was ok, 1 when any round failed, 2 for no FEL, 3 for a
+setup error, 130 when interrupted.
+Results go to `build/fel-loop/<YYYYmmdd-HHMMSS>/`: `rounds.jsonl` has one line per round
+(result `ok`, `hang`, `felcpux-fail`, `no-init` or `no-fel`, timings, the FEL method used,
+the last log line of a failure), next to `rNN.serial.log`, `rNN.felcpux.out` and
+`rNN.logbuf.bin`. The `xfel` and `adb` binaries come from `$XFEL` and `$ADB`. The tests
+use fake tools only: `python3 -m unittest scripts/test_fel_loop.py`.
+
 ---
 
 ## The four things to look at

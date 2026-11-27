@@ -2,6 +2,7 @@
 #
 #   make            # = make check: build whatever is stale, then run the host-side gates
 #   make boot       # after check passes, boot over FEL (hold FEL, replug USB first)
+#   make boot-loop  # the same boot ROUNDS times, judged per round (scripts/fel_loop.py)
 #   make help       # list every target
 #
 # Why a DAG at all: typing the three commands by hand gets the order wrong exactly
@@ -57,7 +58,7 @@ STUB  := $(BUILD)/a27_stub.bin
 FW    := $(OPENSBI)/build/platform/generic/firmware/fw_payload.bin
 STAMP := $(BUILD)/.src-stamp
 
-.PHONY: all help tools src dtb stub kernel fw verify check boot boot-nopll \
+.PHONY: all help tools src dtb stub kernel fw verify check boot boot-nopll boot-loop \
         config-diff patch-check menuconfig clean distclean
 
 all: check  ## build up to the host-side gates (default)
@@ -173,6 +174,16 @@ boot: check  ## boot over FEL (hold FEL, replug USB, then run this)
 boot-nopll: check  ## slow-state control run (A27 on HOSC, ~205 s to shell)
 	python3 $(TOP)/scripts/felcpux.py --fw=$(FW) --stub=$(STUB) --log=$(BUILD)/felcpux-nopll.log \
 	    --no-pll --secs=700
+
+# Many boots in a row with a per-round verdict; results land in $(BUILD)/fel-loop/<time>/.
+# Needs the board in FEL (or reachable over adb). Change the count with ROUNDS=N.
+ROUNDS ?= 10
+# No dependency on check: boot-loop reruns an existing build and must not start a
+# kernel rebuild (run `make check` first if the sources changed).
+boot-loop:  ## ROUNDS boots of the existing build, judged per round (see README)
+	python3 $(TOP)/scripts/fel_loop.py --top=$(TOP) --fw=$(FW) --stub=$(STUB) \
+	    --system-map=$(KOUT)/System.map --rounds=$(ROUNDS) --secs=120 \
+	    --out=$(BUILD)/fel-loop/$$(date +%Y%m%d-%H%M%S)
 
 # ---- reproduction ----
 
