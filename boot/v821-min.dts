@@ -122,10 +122,11 @@
 		 * board reset on the first interactive RX -- but that was observed under
 		 * the VENDOR OpenSBI, the same firmware behind the silent 62 s deadman,
 		 * the fid-33 ebreak halt and the uncatchable CSR resets. On our own
-		 * OpenSBI master with the A27 fixes (CLEAR_MDT/mstatush, CSR guards,
-		 * delegation) the interrupt path is verified working: the boot line
-		 * reports irq = 12, and the /proc/interrupts count for ttyS0 rises with
-		 * typing (165 -> 452) with no reset. Both halves matter -- a non-zero irq
+		 * OpenSBI master (whose A27 patch has since been cut to the
+		 * CLEAR_MDT removal) the interrupt path is verified working: the boot
+		 * line reports irq = 12, and the /proc/interrupts count for ttyS0
+		 * rises with typing (165 -> 452, measured with the earlier 7-file
+		 * patch) with no reset. Both halves matter -- a non-zero irq
 		 * = N only proves the DT property parsed and the PLIC domain mapped it,
 		 * since a wrong hwirq prints a non-zero N too; the rising count is the
 		 * one that needs the real wire.

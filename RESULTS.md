@@ -39,7 +39,7 @@ configuration, with no symptom at all. This digs the FDT back out of the firmwar
 blob:
 
 ```
-FDT at 0x24020, totalsize=18176
+FDT at 0x26020, totalsize=18176
 riscv,isa              Error at 'riscv,isa': FDT_ERR_NOTFOUND
 riscv,isa-base         rv32i
 riscv,isa-extensions   i m a c zicsr zifencei zicntr zihpm
@@ -285,6 +285,55 @@ Only the mux moves back to HOSC; the PLL is left alone, so the control run diffe
 from the normal one by exactly that one setting. It takes ~205 seconds to reach a
 shell (normally ~12), hence the 700-second window. Control data only; do not use it
 for normal boots.
+
+### R15 — OpenSBI needs only the `CLEAR_MDT` change
+
+```sh
+make boot
+```
+
+```
+Platform Console Device     : uart8250
+```
+
+The stock fdt serial driver is in use. (The earlier 7-file patch printed `v821-uart0`
+here.) The boot must still end at the shell of R12.
+
+The control run, upstream OpenSBI with no patch at all:
+
+```sh
+git -C build/opensbi checkout HEAD -- firmware/fw_base.S
+make boot                       # prints #YWV, then nothing
+git -C build/opensbi apply "$PWD"/patches/opensbi-01-v821-a27-port.patch
+make check                      # rebuild so build/ holds the patched firmware again
+```
+
+How the other changes of the earlier patch (`git show
+1fa93f6:patches/opensbi-01-v821-a27-port.patch`) were ruled out, on 2026-11-27: they
+were grouped into 13 items. Items were removed cumulatively, and each was also removed
+on its own from the full patch; every such build reached a shell that answered a
+command. Each intermediate build was booted once. The firmware from the final one-file
+patch was booted at least six times (five in a row after a SoC reset, one from a power
+cycle). One board, FEL load only. The per-item tooling is not part of this repo.
+
+What this does **not** show:
+
+- The original code of the `menvcfg` and `mstateen0` blocks never runs on this core
+  (OpenSBI detects privileged spec v1.11), and neither do 4 of the 7 optional-CSR
+  probes. Removing the patch for them is justified by reading the code, not by the boot.
+- The busy-safe `LCR` write guards a timing window. Removing it alone from the full
+  patch tests nothing (that patch skips the serial probe), so the evidence is only the
+  builds that use the stock `uart8250` driver, all loaded over FEL. A boot path where an
+  earlier stage is still printing when OpenSBI starts (SD boot) needs a retest.
+- `PERF_EVENTS` is off in this kernel, so the SBI PMU path is not exercised.
+- The intermediate builds were not booted from a power cycle, only after a SoC reset.
+- Only `riscv64-linux-gnu-gcc` 16.2.1 was used. The XuanTie toolchain has not been tried
+  with the one-file patch.
+
+Main differences from the earlier patch in the OpenSBI banner: console `uart8250`,
+the `dbtr` SBI extension and `sdtrig` with 8 debug triggers appear, `MHPM Info` reports
+4 counters instead of 0, the firmware is 317 KB instead of 313 KB, and there is one more
+domain region (the UART). `MIDELEG=0x222` and `MEDELEG=0xb109` are unchanged.
 
 ---
 

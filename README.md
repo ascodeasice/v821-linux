@@ -349,20 +349,34 @@ and both were dropped once they were tested on the final stack:
   not a requirement of the port. Worth re-adding by hand if the board ever goes silent
   between OpenSBI and `Booting Linux` again.
 
-OpenSBI is upstream master `547a5bb` plus one patch touching 7 files, which:
+OpenSBI is upstream master `547a5bb` plus one patch to one file,
+`firmware/fw_base.S` (3 lines added, 7 removed): it empties the `CLEAR_MDT` macro. The
+added lines are a comment, so the code change is the 7 removed lines.
 
-- **Removes `CLEAR_MDT` from `fw_base.S`.** It touches `mstatush` (Smdbltrp), which
-  the A27 does not have. This code runs before `mtvec` is set and before any C, so the
-  symptom is complete silence after `#YWV`.
-- Adds `csr_write(CSR_MISA, misa | S)` early in `sbi_hart_init` — the A27's misa does
-  not advertise S.
-- Skips the `SCOUNTEREN` / `MENVCFG` / `MSTATEEN0` / `SATP` writes and the
-  optional-CSR probing that cause uncatchable resets on the A27.
-- Sets `mhpm_mask = 0` (the A27 uses XAndesPMU instead).
-- Adds a small console driving UART0 directly, registered in `init_coldboot`, because
-  the dw-apb fdt-serial probe hangs on this core.
+`CLEAR_MDT` clears `mstatush.MDT` (Smdbltrp), and on the A27 `csrc mstatush` is an
+illegal instruction (`mcause=2` in a bare-core probe). The macro's first use comes right
+after OpenSBI points `mtvec` at `_start_hang` and before any C code, so with the macro
+left in the board is completely silent after `#YWV`. That the core ends up spinning in
+`_start_hang` is read from the source; the PC was not sampled.
 
-`make patch-check` verifies these still line up with the pinned commits by
+An earlier version of this patch touched 7 files (19 hunks, +156/-54). Apart from
+emptying `CLEAR_MDT`, it:
+
+- forced `misa_extension('S')` to true and wrote `misa.S` in `sbi_hart_init`;
+- skipped the `SCOUNTEREN`, `SATP`, `MENVCFG` and `MSTATEEN0` accesses, the S-mode CSR
+  writes in `sbi_hart_switch_mode`, the PMP `sfence.vma` and the optional-CSR probing;
+- cleared `mhpm_mask`;
+- bypassed the fdt serial probe with its own UART0 console, and made the 8250 `LCR`
+  writes busy-safe.
+
+All of that was removed after testing it on the board (2026-11-27): the board reaches an
+interactive shell without it. Two of the reasons recorded for those changes did not
+reproduce in a bare-core probe: `misa` already reports `S` (`0x4094312d`), and no probed
+CSR reset the core. Some do trap (`menvcfg`, `mstateen0`, `stimecmp` and others), as an
+ordinary illegal instruction that a trap handler catches. The evidence is weaker for some
+items than for others, see R15 in `RESULTS.md`.
+
+`make patch-check` verifies the patch still lines up with the pinned commit by
 reverse-applying with `git apply --check -R`. Reverse is stricter than forward: it
 proves both that the change is present in the tree and that nothing else overwrote it.
 
