@@ -65,7 +65,7 @@ make check
 vmlinux free of Zacas/Zabha instructions       ok
 ```
 
-`arch/riscv/Makefile:83,86` keys off `CONFIG_TOOLCHAIN_HAS_ZACAS/ZABHA` (what the
+`arch/riscv/Makefile:79,82` keys off `CONFIG_TOOLCHAIN_HAS_ZACAS/ZABHA` (what the
 toolchain can do), not `CONFIG_RISCV_ISA_ZACAS` (what we asked for). binutils 2.38 and
 later let `_zacas_zabha` into `-march`, which authorises gcc to emit `amocas.*` and
 byte/halfword `amo*.b/.h`. The A27 has neither, and reaching one is an illegal
@@ -151,6 +151,9 @@ and the reason each surviving node is there is written in the dts comments.
 
 ## Board required (one power cycle covers all of it)
 
+The sample outputs in this section were recorded before the kernel pin moved to v7.2
+(2026-08-19), except those in R10 and R15.
+
 Hold the FEL button, replug USB-OTG, confirm `xfel version` reports V821, then:
 
 ```sh
@@ -202,17 +205,18 @@ core, because before the cfg reset is deasserted that write is ignored.
 ```
 OpenSBI v1.8
 Boot HART Base ISA          : rv32imafdcnx
-Linux version 7.0.0-rc4-ga0c83177734a
+Linux version 7.2.0-g8d3ae59288f1
 ttyS0 at MMIO 0x42500000 (irq = 12, base_baud = 12000000) is a 16550A
 ```
 
-The `ga0c83177734a` in the banner proves the running kernel is the pinned commit.
+The `g8d3ae59288f1` in the banner proves the running kernel is the pinned commit, which
+is the one tagged `v7.2`.
 
-(There is no `-rc4-00315-` commit count because `scripts/fetch.sh` shallow-fetches a
-single commit, so the tree has no tags and `scripts/setlocalversion`'s `git describe`
-falls back to printing only `-g<sha>`. There is no `-dirty` either: the kernel tree
-carries no patches now, and `setlocalversion` ignores the untracked defconfig that the
-build installs into `arch/riscv/configs/`.)
+(The `-g<sha>` suffix is there because `scripts/fetch.sh` shallow-fetches a single
+commit, so the tree has no tags and `scripts/setlocalversion` cannot tell that the
+commit is the release. There is no `-dirty` either: the kernel tree carries no patches,
+and `setlocalversion` ignores the untracked defconfig that the build installs into
+`arch/riscv/configs/`.)
 
 ### R11 — the timer frequency is right
 

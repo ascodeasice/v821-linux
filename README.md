@@ -1,6 +1,6 @@
 # mainline Linux on Allwinner V821 (RV32)
 
-Running **mainline Linux** (base commit `a0c83177734a`, 315 commits after v7.0-rc4) on
+Running **mainline Linux** v7.2 (commit `8d3ae59288f1`) on
 the **Andes A27L2** core of an **Allwinner V821 / sun300iw1p1** (100ask AvaotaF1):
 RV32IMAC + sv32, S-mode, self-built OpenSBI, built-in initramfs, about 12 seconds to
 an interactive busybox shell.
@@ -158,7 +158,7 @@ cycling is expensive, and both are catchable on the host with one command:
    reset is a note header. Hence `-fno-pie -no-pie -Wl,--build-id=none` on the build
    line, plus a `cmp` against the 134-byte golden binary in the repo — any difference
    fails the build.
-2. **gcc emits an instruction the A27 does not have.** `arch/riscv/Makefile:83,86`
+2. **gcc emits an instruction the A27 does not have.** `arch/riscv/Makefile:79,82`
    keys off `CONFIG_TOOLCHAIN_HAS_ZACAS/ZABHA` (what the toolchain can do) rather than
    `CONFIG_RISCV_ISA_ZACAS` (what we asked for), so binutils 2.38+ lets
    `_zacas_zabha` into `-march` and authorises gcc to emit `amocas.*` and
@@ -189,7 +189,7 @@ is in. The full list and what each one means is in `RESULTS.md`; in summary:
 | 2 | `START_ADD readback: 0x83f00000` | the write stuck (it is ignored before the cfg reset is deasserted) |
 | 3 | `#YWV` | the A27 is out of reset and running our stub |
 | 4 | `OpenSBI v1.8` banner | the M-mode firmware is up |
-| 5 | `Booting Linux on hartid 0`, `Linux version 7.0.0-rc4-ga0c83177734a` | the kernel reached S-mode |
+| 5 | `Booting Linux on hartid 0`, `Linux version 7.2.0-g8d3ae59288f1` | the kernel reached S-mode |
 | 6 | `ttyS0 at MMIO 0x42500000` | the console is up |
 | 7 | `/ #`, `>>> SHELL on A27!` | booted to a shell |
 
