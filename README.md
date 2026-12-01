@@ -196,9 +196,15 @@ is in. The full list and what each one means is in `RESULTS.md`; in summary:
 The log is also written to `build/felcpux.log`; a verified copy is kept in
 `boot-reference.log` to diff against.
 
-**FEL is one-shot**: once the board boots it has left FEL, so another `make boot` needs
-the FEL button and a replug. Do not loop it — after a reset the board often sits in a
-junk state and you never get a clean window.
+**FEL survives a boot**: the E907 stays in FEL while the A27 runs Linux, so `xfel version`
+still reports V821 afterwards and `make boot` can simply be run again. On 2026-11-26, ten
+`felcpux.py` runs in a row without touching the FEL button or the USB cable all reached
+`Run /init`. You only need the FEL button and a replug after a power cycle, or after a
+SoC reset that did not come back to FEL. One rule applies in FEL: DRAM is not initialised
+after a power cycle or a SoC reset, and reading or writing it before `xfel ddr` has run in
+that power cycle wedges the E907 (`xfel` then fails with `usb bulk send error` and the USB
+device drops off the bus until it is replugged). `felcpux.py` runs `xfel ddr` first;
+anything else that touches DRAM must do the same.
 
 ---
 
