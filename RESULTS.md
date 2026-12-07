@@ -152,7 +152,9 @@ and the reason each surviving node is there is written in the dts comments.
 ## Board required (one power cycle covers all of it)
 
 The sample outputs in this section were recorded before the kernel pin moved to v7.2
-(2026-08-19), except those in R10 and R15.
+(2026-08-19), except those in R10 and R15. R10 and R15 were recorded on v7.2, before
+the pin moved to v7.4-rc6 (2026-12-07); that pin is built and passes `make check`,
+but has not been booted on the board yet.
 
 Hold the FEL button, replug USB-OTG, confirm `xfel version` reports V821, then:
 
@@ -209,8 +211,9 @@ Linux version 7.2.0-g8d3ae59288f1
 ttyS0 at MMIO 0x42500000 (irq = 12, base_baud = 12000000) is a 16550A
 ```
 
-The `g8d3ae59288f1` in the banner proves the running kernel is the pinned commit, which
-is the one tagged `v7.2`.
+The `g8d3ae59288f1` in the banner proves the running kernel was the commit pinned at
+the time, the one tagged `v7.2`. With the current pin the banner reads
+`Linux version 7.4.0-rc6-g292ac9b693fa` (`strings build/kernel/vmlinux`).
 
 (The `-g<sha>` suffix is there because `scripts/fetch.sh` shallow-fetches a single
 commit, so the tree has no tags and `scripts/setlocalversion` cannot tell that the

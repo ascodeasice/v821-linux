@@ -1,6 +1,6 @@
 # mainline Linux on Allwinner V821 (RV32)
 
-Running **mainline Linux** v7.2 (commit `8d3ae59288f1`) on
+Running **mainline Linux** v7.4-rc6 (commit `292ac9b693fa`; last booted on the board at v7.2) on
 the **Andes A27L2** core of an **Allwinner V821 / sun300iw1p1** (100ask AvaotaF1):
 RV32IMAC + sv32, S-mode, self-built OpenSBI, built-in initramfs, about 12 seconds to
 an interactive busybox shell.
@@ -189,8 +189,8 @@ is in. The full list and what each one means is in `RESULTS.md`; in summary:
 | 2 | `START_ADD readback: 0x83f00000` | the write stuck (it is ignored before the cfg reset is deasserted) |
 | 3 | `#YWV` | the A27 is out of reset and running our stub |
 | 4 | `OpenSBI v1.8` banner | the M-mode firmware is up |
-| 5 | `Booting Linux on hartid 0`, `Linux version 7.2.0-g8d3ae59288f1` | the kernel reached S-mode |
-| 6 | `ttyS0 at MMIO 0x42500000` | the console is up |
+| 5 | `Booting Linux on hartid 0`, `Linux version 7.4.0-rc6-g292ac9b693fa` | the kernel reached S-mode |
+| 6 | `ttyS0 MMIO32:0x42500000` | the console is up |
 | 7 | `/ #`, `>>> SHELL on A27!` | booted to a shell |
 
 The log is also written to `build/felcpux.log`; a verified copy is kept in
