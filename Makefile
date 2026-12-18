@@ -50,8 +50,8 @@ export KBUILD_BUILD_HOST      ?= v821-linux
 # in a freshly cloned one (init/Makefile:32).
 export KBUILD_BUILD_VERSION   ?= 1
 
-DTS   := $(TOP)/boot/v821-min.dts
-DTB   := $(BUILD)/v821-min.dtb
+DTS   := $(TOP)/dts/sun300i-v821-avaota-f1.dts
+DTB   := $(BUILD)/sun300i-v821-avaota-f1.dtb
 IRFS  := $(BUILD)/initramfs.list
 IMAGE := $(KOUT)/arch/riscv/boot/Image
 STUB  := $(BUILD)/a27_stub.bin

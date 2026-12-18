@@ -25,7 +25,8 @@ decision, is here: <https://hackmd.io/_WsFDR1QTGmC79huqfH6xA?view>
 ├── Makefile          build DAG: dts → dtb → kernel → fw_payload → verify → check → boot
 ├── build.sh          one-shot: check tools → fetch sources → build → run the host gates
 ├── pins.env          the pinned upstream commits
-├── boot/             what ends up on the board: device tree and A27 entry stub
+├── boot/             the A27 entry stub
+├── dts/              the device tree (path fixed by the term-project spec)
 ├── config/           kernel and busybox config, plus the diff against upstream
 ├── initramfs/        initramfs contents, including the rv32 busybox in prebuilt/
 ├── patches/          the OpenSBI changes (the kernel needs none)
@@ -37,7 +38,7 @@ The four things worth reviewing:
 
 | File | What it is |
 |---|---|
-| `boot/v821-min.dts` | the minimal device tree: 77 substantive lines, plus a comment on each node saying why it survived |
+| `dts/sun300i-v821-avaota-f1.dts` | the minimal device tree: 77 substantive lines, plus a comment on each node saying why it survived |
 | `config/config-diff.txt` | what differs from the upstream `rv32_defconfig`, 361 lines, both sides `savedefconfig` output |
 | `scripts/felcpux.py` | **the A27 wake-up sequence** — the crux of the whole port, see "Why the A27 needs a host-side wake-up" below |
 | `patches/opensbi-01-*.patch` | every change to OpenSBI; the kernel is unmodified upstream |
@@ -245,7 +246,7 @@ use fake tools only: `python3 -m unittest scripts/test_fel_loop.py`.
 
 ### 1. The minimal device tree
 
-The whole file is `boot/v821-min.dts` (168 lines, 91 of them comments explaining why).
+The whole file is `dts/sun300i-v821-avaota-f1.dts` (169 lines; 79 of them are comments explaining why).
 These are all the nodes:
 
 ```
@@ -419,12 +420,12 @@ proves both that the change is present in the tree and that nothing else overwro
 
 | What you want to change | Where | What to run afterwards |
 |---|---|---|
-| device tree | `boot/v821-min.dts` | `make verify` |
+| device tree | `dts/sun300i-v821-avaota-f1.dts` | `make verify` |
 | kernel config | `make menuconfig` | `make config-diff` to refresh `config/v821_rv32_defconfig` and `config/config-diff.txt` |
 | initramfs contents | `initramfs/initramfs.list.in`, `initramfs/init.sh` | `make kernel` |
 | toolchain | `make CROSS=...` | `make tools`, then `make check` |
 | kernel / OpenSBI version | `pins.env` | `make src`; expect to redo the patches |
-| bootargs | `/chosen` in `boot/v821-min.dts` | `make verify` to confirm it really got packed |
+| bootargs | `/chosen` in `dts/sun300i-v821-avaota-f1.dts` | `make verify` to confirm it really got packed |
 
 Always `make check` before going to the board.
 

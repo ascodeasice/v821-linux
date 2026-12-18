@@ -33,7 +33,7 @@ Tag_RISCV_arch: rv32i2p0_m2p0_a2p0_c2p0
 ```
 
 The ABI has to match the `riscv,isa-extensions = "i","m","a","c"` declared in
-`boot/v821-min.dts`. A hard-float (ilp32d) build SIGILLs on the `fsd` instruction in
+`dts/sun300i-v821-avaota-f1.dts`. A hard-float (ilp32d) build SIGILLs on the `fsd` instruction in
 glibc's `__sigsetjmp`: the dts does not declare F/D, so the kernel never enables the
 FPU and the first floating-point instruction is an illegal instruction.
 

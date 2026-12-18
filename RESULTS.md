@@ -133,9 +133,9 @@ tree and that nothing else has overwritten it.
 ### R7 — how far the device tree was minimised
 
 ```sh
-grep -c '' boot/v821-min.dts                                     # 168 lines (91 of them comments)
-grep -v '^\s*\*\|^\s*/\*\|^\s*//\|^\s*$' boot/v821-min.dts | grep -c ''   # 77 substantive lines
-dtc -I dtb -O dts build/v821-min.dtb | grep -c '{'               # 13 (12 nodes plus root)
+grep -c '' dts/sun300i-v821-avaota-f1.dts                                     # 169 lines (79 of them comments)
+grep -v '^\s*\*\|^\s*/\*\|^\s*//\|^\s*$' dts/sun300i-v821-avaota-f1.dts | grep -c ''   # 77 substantive lines
+dtc -I dtb -O dts build/sun300i-v821-avaota-f1.dtb | grep -c '{'               # 13 (12 nodes plus root)
 ```
 
 The 12 nodes are `chosen`, `aliases`, `cpus`, `cpu@0`, `cpu@0/interrupt-controller`,

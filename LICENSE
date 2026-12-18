@@ -8,7 +8,7 @@ licenses, so they are listed separately.
 | `patches/linux-*.patch` | GPL-2.0-only | they are diffs against the Linux kernel |
 | `config/v821_rv32_defconfig`, `config/config-diff.txt` | GPL-2.0-only | kernel configuration |
 | `patches/opensbi-01-v821-a27-port.patch` | BSD-2-Clause | it is a diff against OpenSBI, which is BSD-2-Clause |
-| `boot/v821-min.dts` | GPL-2.0-only OR MIT | following the convention for device trees in the kernel |
+| `dts/sun300i-v821-avaota-f1.dts` | GPL-2.0-only OR MIT | following the convention for device trees in the kernel |
 | `boot/a27_stub.S`, `initramfs/init.sh` | GPL-2.0-only | written for this project |
 | `build.sh`, `scripts/*`, `Makefile` | GPL-2.0-only | written for this project |
 | `initramfs/prebuilt/busybox` | GPL-2.0-only | a build of BusyBox 1.33.2; source at https://busybox.net/ , configuration in `config/busybox-rv32.config` |
