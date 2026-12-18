@@ -28,7 +28,7 @@ decision, is here: <https://hackmd.io/_WsFDR1QTGmC79huqfH6xA?view>
 ├── boot/             the A27 entry stub
 ├── dts/              the device tree (path fixed by the term-project spec)
 ├── config/           kernel and busybox config, plus the diff against upstream
-├── initramfs/        initramfs contents, including the rv32 busybox in prebuilt/
+├── initramfs/        initramfs contents, including the rv32 busybox and libgpiod tools in prebuilt/
 ├── patches/          the OpenSBI changes (the kernel needs none)
 ├── scripts/          fetching sources, the pre-flight checks, the FEL wake-up
 └── RESULTS.md        every claim, with the command that reproduces it
@@ -55,7 +55,7 @@ The rest:
 | `boot/a27_stub.S` + `boot/a27_stub.bin.golden` | where the A27 lands out of reset, 134 bytes |
 | `config/v821_rv32_defconfig`, `config/busybox-rv32.config` | kernel and busybox config |
 | `initramfs/init.sh`, `initramfs/initramfs.list.in` | initramfs contents |
-| `initramfs/prebuilt/` | the rv32 busybox; why it is prebuilt is in `initramfs/prebuilt/README.md` |
+| `initramfs/prebuilt/` | the rv32 busybox and the libgpiod v2 tools (`gpiodetect`, `gpioinfo`, `gpioget`, `gpioset`, `gpiomon`); why they are prebuilt is in `initramfs/prebuilt/README.md` |
 
 ---
 

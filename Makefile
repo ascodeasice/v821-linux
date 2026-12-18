@@ -57,6 +57,11 @@ IMAGE := $(KOUT)/arch/riscv/boot/Image
 STUB  := $(BUILD)/a27_stub.bin
 FW    := $(OPENSBI)/build/platform/generic/firmware/fw_payload.bin
 STAMP := $(BUILD)/.src-stamp
+# Everything gen_init_cpio packs; the initramfs rules depend on all of it, so a
+# refreshed binary rebuilds the kernel.
+GPIOD_TOOLS := gpiodetect gpioinfo gpioget gpioset gpiomon
+IRFS_SRC := $(TOP)/initramfs/init.sh $(TOP)/initramfs/prebuilt/busybox \
+            $(addprefix $(TOP)/initramfs/prebuilt/,$(GPIOD_TOOLS))
 
 .PHONY: all help tools src dtb stub kernel fw verify check boot boot-nopll boot-loop \
         config-diff patch-check menuconfig clean distclean
@@ -115,7 +120,7 @@ stub: $(STUB)  ## build the A27 entry stub and compare against golden
 
 # ---- initramfs ----
 
-$(IRFS): $(TOP)/initramfs/initramfs.list.in $(TOP)/initramfs/prebuilt/busybox $(TOP)/initramfs/init.sh | $(BUILD)
+$(IRFS): $(TOP)/initramfs/initramfs.list.in $(IRFS_SRC) | $(BUILD)
 	sed 's|@TOP@|$(TOP)|g' $< > $@
 
 # ---- kernel ----
@@ -129,7 +134,7 @@ $(KOUT)/.config: $(TOP)/config/v821_rv32_defconfig $(IRFS) $(STAMP)
 	$(LINUX)/scripts/config --file $@ --set-str INITRAMFS_SOURCE $(IRFS)
 	$(KMAKE) olddefconfig
 
-kernel: $(KOUT)/.config $(IRFS) $(TOP)/initramfs/prebuilt/busybox $(TOP)/initramfs/init.sh  ## build the kernel Image (initramfs built in)
+kernel: $(KOUT)/.config $(IRFS) $(IRFS_SRC)  ## build the kernel Image (initramfs built in)
 	$(KMAKE) -j$(NPROC) Image
 
 $(IMAGE): kernel

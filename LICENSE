@@ -12,12 +12,17 @@ licenses, so they are listed separately.
 | `boot/a27_stub.S`, `initramfs/init.sh` | GPL-2.0-only | written for this project |
 | `build.sh`, `scripts/*`, `Makefile` | GPL-2.0-only | written for this project |
 | `initramfs/prebuilt/busybox` | GPL-2.0-only | a build of BusyBox 1.33.2; source at https://busybox.net/ , configuration in `config/busybox-rv32.config` |
+| `initramfs/prebuilt/gpio{detect,info,get,set,mon}` | GPL-2.0-or-later (tools), statically linked with libgpiod (LGPL-2.1-or-later) and musl (MIT) | a build of libgpiod 2.3.2; source at https://mirrors.edge.kernel.org/pub/software/libs/libgpiod/ , build script `scripts/build-libgpiod.sh` |
 
 Full license texts:
 - GPL-2.0-only — https://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 - BSD-2-Clause — https://opensource.org/license/bsd-2-clause
+- LGPL-2.1-or-later (libgpiod) — https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt
+- MIT (musl, linked into the libgpiod tools) — `initramfs/prebuilt/COPYRIGHT.musl`
 
 `initramfs/prebuilt/busybox` is the binary form of a GPL program, and GPL-2.0 section 3
 requires the corresponding source to be available. The version is BusyBox 1.33.2 (the
 upstream tarball), the build configuration is this repo's `config/busybox-rv32.config`,
-and the build command is in `initramfs/prebuilt/README.md`.
+and the build command is in `initramfs/prebuilt/README.md`. The same holds for the
+libgpiod tools: libgpiod 2.3.2 (the upstream tarball, sha256 in
+`scripts/build-libgpiod.sh`), built by that script.

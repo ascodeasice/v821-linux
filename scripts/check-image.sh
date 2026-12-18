@@ -59,7 +59,7 @@ fi
 
 # 4. The prebuilt ABI must match what the dts declares. A hard-float binary SIGILLs
 # on the fsd in __sigsetjmp.
-for b in busybox; do
+for b in busybox gpiodetect gpioinfo gpioget gpioset gpiomon; do
 	d=$(file -b "$TOP/initramfs/prebuilt/$b" 2>/dev/null || echo missing)
 	case "$d" in
 	    *"ELF 32-bit"*"RISC-V"*"soft-float"*static*) say "initramfs/prebuilt/$b is rv32 soft-float static" "ok" ;;

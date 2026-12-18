@@ -15,3 +15,9 @@ dir  /sys 0755 0 0
 dir  /bin 0755 0 0
 file /bin/busybox @TOP@/initramfs/prebuilt/busybox 0755 0 0
 file /init      @TOP@/initramfs/init.sh          0755 0 0
+# libgpiod v2 tools for the pinctrl test (same ABI as busybox; see prebuilt/README.md).
+file /bin/gpiodetect @TOP@/initramfs/prebuilt/gpiodetect 0755 0 0
+file /bin/gpioinfo   @TOP@/initramfs/prebuilt/gpioinfo   0755 0 0
+file /bin/gpioget    @TOP@/initramfs/prebuilt/gpioget    0755 0 0
+file /bin/gpioset    @TOP@/initramfs/prebuilt/gpioset    0755 0 0
+file /bin/gpiomon    @TOP@/initramfs/prebuilt/gpiomon    0755 0 0
