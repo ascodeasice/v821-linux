@@ -3,3 +3,6 @@
 
 __pycache__/
 *.pyc
+
+# Test logs under results/ are deliverables (global gitignore drops *.log)
+!/results/**/*.log

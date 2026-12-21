@@ -1,0 +1,194 @@
+[1325]fes begin commit:1d379eb70f
+[1328]set pll start
+[1330]set pll end
+[1332]board init ok: use hosc 40M
+[1335]beign to init dram
+[1340]DRAM use internal ZQ!!
+[1342]ZQ value = 0x2f
+[1345][AUTO DEBUG] single rank and full DQ!
+[1350][AUTO DEBUG] rank 0 row = 13 
+[1353][AUTO DEBUG] rank 0 bank = 4 
+[1356][AUTO DEBUG] rank 0 page size = 2 KB 
+[1360]DRAM BOOT DRIVE INFO: V1.00
+[1363]DRAM CLK = 520 MHz
+[1365]DRAM Type = 2 (2:DDR2,3:DDR3)
+[1369]DRAMC read ODT off.
+[1371]DRAM ODT off.
+[1373]trefi: 7.8us
+[1375]DRAM Size = 64 MB
+[1388]DRAM simple test OK.
+[1391]init dram ok
+#YWV
+OpenSBI v1.9
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : Allwinner V821 AvaotaF1 (minimal bring-up)
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : ---
+Platform Timer Device       : andes_plmt @ 40000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : ---
+Platform Shutdown Device    : ---
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 317 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 61 KB
+Firmware Heap Offset        : 0x46000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 13 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 332 B (used), 3764 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,pmu,dbcn,fwft,legacy,dbtr,sse,mpxy
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Init Order          : 0xffffffff
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0x0*
+Domain0 Region00            : 0x80040000-0x8004ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x80000000-0x8003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x42500000-0x42500fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x48400000-0x484fffff M: (I,R,W) S/U: ()
+Domain0 Region04            : 0x48000000-0x483fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05            : 0x00000000-0xffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x80400000
+Domain0 Next Arg1           : 0x82200000
+Domain0 Next Mode           : S-mode
+Domain0 Wid                 : unsupported
+Domain0 Widdeleg            : unsupported
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.11
+Boot HART Base ISA          : rv32imafdcnx
+Boot HART ISA Extensions    : zihpm,sdtrig
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 3 bits
+Boot HART PMP Address Bits  : 31
+Boot HART MHPM Info         : 4 (0x00000078)
+Boot HART Debug Triggers    : 8 triggers
+Boot HART MIDELEG           : 0x00000222
+Boot HART MEDELEG           : 0x0000b109
+Boot HART M-mode World ID   : unsupported
+[    0.000000] Booting Linux on hartid 0
+[    0.000000] Linux version 7.2.0-g8d3ae59288f1 (v821@v821-linux) (riscv64-linux-gnu-gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT 2026-08-13 00:00:00 UTC
+[    0.000000] OF: fdt: Ignoring memory range 0x80000000 - 0x80400000
+[    0.000000] Machine model: Allwinner V821 AvaotaF1 (minimal bring-up)
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10009
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI DBCN extension detected
+[    0.000000] SBI FWFT extension detected
+[    0.000000] earlycon: uart8250 at MMIO32 0x42500000 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x80000000..0x8003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[    0.000000] OF: reserved mem: 0x80040000..0x8004ffff (64 KiB) nomap non-reusable mmode_resv0@80040000
+[    0.000000] OF: reserved mem: 0x80fc0000..0x80ffffff (256 KiB) nomap non-reusable opensbi@80fc0000
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acim
+[    0.000000] riscv: ELF capabilities acim
+[    0.000000] Ticket spinlock: enabled
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080400000-0x0000000083ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080400000-0x0000000080fbffff]
+[    0.000000]   node   0: [mem 0x0000000080fc0000-0x0000000080ffffff]
+[    0.000000]   node   0: [mem 0x0000000081000000-0x0000000083ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080400000-0x0000000083ffffff]
+[    0.000000] On node 0, zone Normal: 1024 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 12 pages/cpu s28432 r0 d20720 u49152
+[    0.000000] pcpu-alloc: s28432 r0 d20720 u49152 alloc=12*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: earlycon=uart8250,mmio32,0x42500000 console=ttyS0,115200 loglevel=8
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 15360
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] rcu: Hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 32 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x939a85c40, max_idle_ns: 440795202120 ns
+[    0.000050] sched_clock: 64 bits at 40MHz, resolution 25ns, wraps every 4398046511100ns
+[    0.011235] Console: colour dummy device 80x25
+[    0.017163] Calibrating delay loop (skipped), value calculated using timer frequency.. 80.00 BogoMIPS (lpj=160000)
+[    0.029515] pid_max: default: 32768 minimum: 301
+[    0.037480] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.046384] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.061293] VFS: Finished mounting rootfs on nullfs
+[    0.099476] ASID allocator using 9 bits (512 entries)
+[    0.109249] rcu: Hierarchical SRCU implementation.
+[    0.115442] rcu: 	Max phase no-delay instances is 1000.
+[    0.132673] EFI services will not be available.
+[    0.141049] smp: Bringing up secondary CPUs ...
+[    0.147077] smp: Brought up 1 node, 1 CPU
+[    0.154116] Memory: 52676K/61440K available (3457K kernel code, 622K rwdata, 855K rodata, 1418K init, 200K bss, 8024K reserved, 0K cma-reserved)
+[    0.175863] devtmpfs: initialized
+[    0.210178] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.219061] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.240208] DMI: not present or invalid.
+[    0.256478] cpuidle: using governor menu
+[    0.317684] clocksource: Switched to clocksource riscv_clocksource
+[    0.769554] cpu0: scalar unaligned word access speed is 0.68x byte access speed (slow)
+[    0.838872] workingset: timestamp_bits=30 (anon: 25) max_order=14 bucket_order=0 (anon: 0)
+[    0.891614] io scheduler mq-deadline registered
+[    0.897524] io scheduler kyber registered
+[    0.918347] io scheduler bfq registered
+[    0.957595] riscv-plic: interrupt-controller@48000000: mapped 188 interrupts with 1 handlers for 2 contexts.
+[    5.174755] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    5.252788] printk: legacy console [ttyS0] disabled
+[    5.304694] 42500000.serial: ttyS0 at MMIO 0x42500000 (irq = 12, base_baud = 12000000) is a 16550A
+[    5.316733] printk: legacy console [ttyS0] enabled
+[    5.316733] printk: legacy console [ttyS0] enabled
+[    5.329450] printk: legacy bootconsole [uart8250] disabled
+[    5.329450] printk: legacy bootconsole [uart8250] disabled
+[    5.790588] clk: Disabling unused clocks
+[    5.795363] PM: genpd: Disabling unused power domains
+[    5.834054] Freeing unused kernel image (initmem) memory: 1416K
+[    5.841384] Kernel memory protection not selected by kernel config.
+[    5.848592] Run /init as init process
+[    5.853386]   with arguments:
+[    5.856615]     /init
+[    5.859705]   with environment:
+[    5.863642]     HOME=/
+[    5.866821]     TERM=linux
+
+>>> V821 rv32 mainline on A27 (S-mode, own OpenSBI via FEL).
+TMR_A=6.38
+TMR_B=11.47
+CLK_REG_NOW=0x84000000
+CPU_A=11.57
+CPU_B=13.23 (2000-iteration shell loop)
+>>> clk_summary:
+                                 enable  prepare  protect                                duty  hardware                            connection
+   clock                          count    count    count        rate   accuracy phase  cycle    enable   consumer                         id
+---------------------------------------------------------------------------------------------------------------------------------------------
+>>> interactive shell (busybox):
+
+/ # 

@@ -1,0 +1,26 @@
+# OpenSBI patch v1: re-test record (requirements: "OpenSBI patch", re-test steps 1, 2, 3 and 5)
+base_commit        d0139edf3168bb63df9b2a499e9031a1a8edd65e  (docs: document WID DT properties)
+patch_file         patches/0001-firmware-fw_base-access-mstatush-only-on-harts-that-have-it.patch (the file given to git send-email)
+applied_with       git am on a clean checkout of the base commit
+applied_head       ee989624  (tree 476c32095c37659d49810449b075c40caa175fc2, identical to the local branch commit 01fd4bc2)
+retest_date        2026-12-21
+cross_compiler     riscv64-linux-gnu-gcc (GCC) 16.2.1 20260810
+qemu               QEMU emulator version 11.1.4
+qemu_timeout_s     10
+fw_dynamic.bin     033eb21d450a578640b7f2b358ec47e4806e6cf98425fb8cc047a0e3fef5cf31  build32/platform/generic/firmware/fw_dynamic.bin
+fw_payload.bin     ad36c9d5777745b376b21bbe8107ea69a1fa040990a6ff0264c3f3e643064345  build32/platform/generic/firmware/fw_payload.bin
+fw_payload.bin     d8145c1274d6d9b263cb9abb4570a5b5da82b912b061a0f34310a40831e75803  build64/platform/generic/firmware/fw_payload.bin
+
+# Deviation 1: QEMU 11.1.4 does not load fw_payload.elf
+# "could not load ELF format firmware ... (Failed to load ELF). Attempting to load as binary."
+# `file` reports the ELF as "static-pie linked". With the .elf, the RV32 run ends in
+# "qemu: fatal: M-mode double trap" and the RV64 run prints nothing until the timeout.
+# qemu32.log and qemu64.log therefore use fw_payload.bin from the same build,
+# with the same command line otherwise.
+
+# Deviation 2: f1.log is not a re-run of this build
+# f1.log and f1-before.log are the 2026-12-02 board runs (Avaota F1, FEL load) of a V821
+# build of the same base commit: without the patch (f1-before.log, firmware sha256 550ce09d...)
+# and with the patch (f1.log, firmware sha256 25d1b77e82e3744f2a72b31132b7ce8fb9b11ef8527f5ebed473ab24d5b6ae4c).
+# They are not the generic fw_dynamic.bin above, and the console ends at the BusyBox
+# shell prompt "/ #", not at "login:". A re-run with the generic build needs the board.

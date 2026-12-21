@@ -1,0 +1,21 @@
+[1189]fes begin commit:1d379eb70f
+[1192]set pll start
+[1195]set pll end
+[1197]board init ok: use hosc 40M
+[1200]beign to init dram
+[1204]DRAM use internal ZQ!!
+[1207]ZQ value = 0x2f
+[1209][AUTO DEBUG] single rank and full DQ!
+[1214][AUTO DEBUG] rank 0 row = 13 
+[1217][AUTO DEBUG] rank 0 bank = 4 
+[1221][AUTO DEBUG] rank 0 page size = 2 KB 
+[1224]DRAM BOOT DRIVE INFO: V1.00
+[1228]DRAM CLK = 520 MHz
+[1230]DRAM Type = 2 (2:DDR2,3:DDR3)
+[1233]DRAMC read ODT off.
+[1235]DRAM ODT off.
+[1238]trefi: 7.8us
+[1240]DRAM Size = 64 MB
+[1252]DRAM simple test OK.
+[1254]init dram ok
+#YWV
