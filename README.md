@@ -1,6 +1,6 @@
 # mainline Linux on Allwinner V821 (RV32)
 
-Running **mainline Linux** v7.4-rc6 (commit `292ac9b693fa`; last booted on the board at v7.2) on
+Running **mainline Linux** v7.4-rc6 (commit `292ac9b693fa`; booted on the board on 2026-12-09, log in `results/boot-chain-f1.log`) on
 the **Andes A27L2** core of an **Allwinner V821 / sun300iw1p1** (100ask AvaotaF1):
 RV32IMAC + sv32, S-mode, self-built OpenSBI, built-in initramfs, about 12 seconds to
 an interactive busybox shell.
@@ -31,6 +31,7 @@ decision, is here: <https://hackmd.io/_WsFDR1QTGmC79huqfH6xA?view>
 ├── initramfs/        initramfs contents, including the rv32 busybox and libgpiod tools in prebuilt/
 ├── patches/          the OpenSBI changes (the kernel needs none)
 ├── scripts/          fetching sources, the pre-flight checks, the FEL wake-up
+├── results/          records of the posted OpenSBI patch, the naming mail and the boot chain
 └── RESULTS.md        every claim, with the command that reproduces it
 ```
 
@@ -194,8 +195,8 @@ is in. The full list and what each one means is in `RESULTS.md`; in summary:
 | 6 | `ttyS0 MMIO32:0x42500000` | the console is up |
 | 7 | `/ #`, `>>> SHELL on A27!` | booted to a shell |
 
-The log is also written to `build/felcpux.log`; a verified copy is kept in
-`boot-reference.log` to diff against.
+The log is also written to `build/felcpux.log`; the log of
+one good boot is in `results/boot-chain-f1.log` to compare with.
 
 **FEL survives a boot**: the E907 stays in FEL while the A27 runs Linux, so `xfel version`
 still reports V821 afterwards and `make boot` can simply be run again. On 2026-11-26, ten

@@ -153,8 +153,8 @@ and the reason each surviving node is there is written in the dts comments.
 
 The sample outputs in this section were recorded before the kernel pin moved to v7.2
 (2026-08-19), except those in R10 and R15. R10 and R15 were recorded on v7.2, before
-the pin moved to v7.4-rc6 (2026-12-07); that pin is built and passes `make check`,
-but has not been booted on the board yet.
+the pin moved to v7.4-rc6 (2026-12-07); that pin was
+booted on 2026-12-09 and reached the shell (`results/boot-chain-f1.log`).
 
 Hold the FEL button, replug USB-OTG, confirm `xfel version` reports V821, then:
 
@@ -162,8 +162,8 @@ Hold the FEL button, replug USB-OTG, confirm `xfel version` reports V821, then:
 make boot
 ```
 
-The log is also written to `build/felcpux.log`; a verified copy is kept in
-`boot-reference.log` for comparison. The checkpoints below are **ordered** — wherever
+The log is also written to `build/felcpux.log`; the log of one good boot is
+in `results/boot-chain-f1.log` for comparison. The checkpoints below are **ordered** — wherever
 it stops tells you which layer the problem is in.
 
 ### R8 — HOSC is 40 MHz and the A27 runs at 960 MHz

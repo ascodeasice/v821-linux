@@ -1,0 +1,209 @@
+>>> FEL is up
+  HOSC=40 MHz (PLL_FUNC_CFG=0x358041 DCXO_ST=0)
+  before wake-up: A27_CLK=0x0 SEL=HOSC  PLL_CPU=0x4a003104 (EN=0 N=50 D=2)
+>>> serial port /dev/ttyUSB0
+  pushing the A27 back into reset (0x42001094=0x1048)
+>>> starting the A27 wake-up (BOOT0 sequence)...
+  rmw 0x4a011064: 0x11 -> 0x111
+  PLL_CPU is already 40*48/2 = 960 MHz (set up by xfel ddr, leaving it)
+  PLL_CPU=0xfb002f04 (EN=1 lock=1 N=48 D=2 gives 960 MHz)  A27_CLK=0x84000000 (SEL=CPU_PLL)
+  ==> A27 CPU clock = 960 MHz
+  rmw 0x42001094: 0x104a -> 0x1800104a
+  START_ADD readback: 0x83f00000 (want 0x83f00000)
+  rmw 0x42001094: 0x1800104a -> 0x1c00104a
+>>> A27 released from reset, capturing for 120 seconds...
+
+[35440]fes begin commit:1d379eb70f
+[35443]set pll start
+[35446]set pll end
+[35448]board init ok: use hosc 40M
+[35451]beign to init dram
+[35455]DRAM use internal ZQ!!
+[35458]ZQ value = 0x2f
+[35461][AUTO DEBUG] single rank and full DQ!
+[35466][AUTO DEBUG] rank 0 row = 13 
+[35469][AUTO DEBUG] rank 0 bank = 4 
+[35472][AUTO DEBUG] rank 0 page size = 2 KB 
+[35476]DRAM BOOT DRIVE INFO: V1.00
+[35479]DRAM CLK = 520 MHz
+[35482]DRAM Type = 2 (2:DDR2,3:DDR3)
+[35485]DRAMC read ODT off.
+[35487]DRAM ODT off.
+[35490]trefi: 7.8us
+[35492]DRAM Size = 64 MB
+[35505]DRAM simple test OK.
+[35507]init dram ok
+#YWV
+OpenSBI v1.8
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : Allwinner V821 AvaotaF1 (minimal bring-up)
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform HART Protection    : pmp
+Platform IPI Device         : ---
+Platform Timer Device       : andes_plmt @ 40000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : ---
+Platform Shutdown Device    : ---
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 317 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 61 KB
+Firmware Heap Offset        : 0x46000
+Firmware Heap Size          : 37 KB (total), 0 KB (reserved), 12 KB (used), 24 KB (free)
+Firmware Scratch Size       : 4096 B (total), 308 B (used), 3788 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : time,rfnc,ipi,base,hsm,pmu,dbcn,fwft,legacy,dbtr,sse
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0x0*
+Domain0 Region00            : 0x80040000-0x8004ffff M: (F,R,W) S/U: ()
+Domain0 Region01            : 0x80000000-0x8003ffff M: (F,R,X) S/U: ()
+Domain0 Region02            : 0x42500000-0x42500fff M: (I,R,W) S/U: (R,W)
+Domain0 Region03            : 0x48400000-0x484fffff M: (I,R,W) S/U: ()
+Domain0 Region04            : 0x48000000-0x483fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region05            : 0x00000000-0xffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x80400000
+Domain0 Next Arg1           : 0x82200000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.11
+Boot HART Base ISA          : rv32imafdcnx
+Boot HART ISA Extensions    : zihpm,sdtrig
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 3 bits
+Boot HART PMP Address Bits  : 31
+Boot HART MHPM Info         : 4 (0x00000078)
+Boot HART Debug Triggers    : 8 triggers
+Boot HART MIDELEG           : 0x00000222
+Boot HART MEDELEG           : 0x0000b109
+[    0.000000] Booting Linux on hartid 0
+[    0.000000] Linux version 7.4.0-rc6-g292ac9b693fa (v821@v821-linux) (riscv64-linux-gnu-gcc (GCC) 16.2.1 20260810, GNU ld (GNU Binutils) 2.47) #1 SMP PREEMPT_DYNAMIC 2026-08-13 00:00:00 UTC
+[    0.000000] OF: fdt: Ignoring memory range 0x80000000 - 0x80400000
+[    0.000000] Machine model: Allwinner V821 AvaotaF1 (minimal bring-up)
+[    0.000000] SBI specification v3.0 detected
+[    0.000000] SBI implementation ID=0x1 Version=0x10008
+[    0.000000] SBI TIME extension detected
+[    0.000000] SBI IPI extension detected
+[    0.000000] SBI RFENCE extension detected
+[    0.000000] SBI DBCN extension detected
+[    0.000000] SBI FWFT extension detected
+[    0.000000] earlycon: uart8250 MMIO32:0x42500000 (options '')
+[    0.000000] printk: legacy bootconsole [uart8250] enabled
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x80000000..0x8003ffff (256 KiB) nomap non-reusable mmode_resv1@80000000
+[    0.000000] OF: reserved mem: 0x80040000..0x8004ffff (64 KiB) nomap non-reusable mmode_resv0@80040000
+[    0.000000] OF: reserved mem: 0x80fc0000..0x80ffffff (256 KiB) nomap non-reusable opensbi@80fc0000
+[    0.000000] SBI HSM extension detected
+[    0.000000] riscv: base ISA extensions acim
+[    0.000000] riscv: ELF capabilities acim
+[    0.000000] Ticket spinlock: enabled
+[    0.000000] Zone ranges:
+[    0.000000]   Normal   [mem 0x0000000080400000-0x0000000083ffffff]
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000080400000-0x0000000080fbffff]
+[    0.000000]   node   0: [mem 0x0000000080fc0000-0x0000000080ffffff]
+[    0.000000]   node   0: [mem 0x0000000081000000-0x0000000083ffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000080400000-0x0000000083ffffff]
+[    0.000000] On node 0, zone Normal: 1024 pages in unavailable ranges
+[    0.000000] On node 0, zone Normal: 16384 pages in unavailable ranges
+[    0.000000] percpu: Embedded 13 pages/cpu s29136 r0 d24112 u53248
+[    0.000000] pcpu-alloc: s29136 r0 d24112 u53248 alloc=13*4096
+[    0.000000] pcpu-alloc: [0] 0 
+[    0.000000] Kernel command line: earlycon=uart8250,mmio32,0x42500000 console=ttyS0,115200 loglevel=8
+[    0.000000] printk: log buffer data + meta data: 131072 + 409600 = 540672 bytes
+[    0.000000] Dentry cache hash table entries: 8192 (order: 3, 32768 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 4096 (order: 2, 16384 bytes, linear)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 15360
+[    0.000000] mem auto-init: stack:off, heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=1, Nodes=1
+[    0.000000] Dynamic Preempt: lazy
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=32 to nr_cpu_ids=1.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.
+[    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=1
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] riscv-intc: 32 local interrupts mapped
+[    0.000000] riscv: providing IPIs using SBI IPI extension
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns
+[    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x939a85c40, max_idle_ns: 440795202120 ns
+[    0.000050] sched_clock: 64 bits at 40MHz, resolution 25ns, wraps every 4398046511100ns
+[    0.011299] Console: colour dummy device 80x25
+[    0.017243] Calibrating delay loop (skipped), value calculated using timer frequency.. 80.00 BogoMIPS (lpj=160000)
+[    0.029594] pid_max: default: 32768 minimum: 301
+[    0.037588] Mount-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.046486] Mountpoint-cache hash table entries: 1024 (order: 0, 4096 bytes, linear)
+[    0.061407] VFS: Finished mounting rootfs on nullfs
+[    0.102190] ASID allocator using 9 bits (512 entries)
+[    0.111529] rcu: Hierarchical SRCU implementation.
+[    0.117742] rcu: 	Max phase no-delay instances is 1000.
+[    0.140543] EFI services will not be available.
+[    0.149407] smp: Bringing up secondary CPUs ...
+[    0.155429] smp: Brought up 1 node, 1 CPU
+[    0.162511] Memory: 52508K/61440K available (3508K kernel code, 624K rwdata, 884K rodata, 1420K init, 202K bss, 8112K reserved, 0K cma-reserved)
+[    0.184158] devtmpfs: initialized
+[    0.217014] posixtimers hash table entries: 512 (order: 0, 4096 bytes, linear)
+[    0.225961] futex hash table entries: 256 (16384 bytes on 1 NUMA nodes, total 16 KiB, linear).
+[    0.247356] DMI: not present or invalid.
+[    0.263170] cpuidle: using governor menu
+[    0.326445] clocksource: Switched to clocksource riscv_clocksource
+[    0.767296] cpu0: scalar unaligned word access speed is 0.68x byte access speed (slow)
+[    0.864598] workingset: timestamp_bits=30 (anon: 25) max_order=14 bucket_order=0 (anon: 0)
+[    0.940604] io scheduler mq-deadline registered
+[    0.960352] io scheduler kyber registered
+[    0.976061] io scheduler bfq registered
+[    1.043096] riscv-plic: interrupt-controller@48000000: mapped 188 interrupts with 1 handlers for 2 contexts.
+[    6.477910] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled
+[    6.557886] printk: console [ttyS0] disabled
+[    6.605581] 42500000.serial: ttyS0 MMIO32:0x42500000 (irq = 12, base_baud = 12000000) is a 16550A
+[    6.617943] printk: console [ttyS0] enabled
+[    6.617943] printk: console [ttyS0] enabled
+[    6.628860] printk: legacy bootconsole [uart8250] disabled
+[    6.628860] printk: legacy bootconsole [uart8250] disabled
+[    7.087549] clk: Disabling unused clocks
+[    7.087713] PM: genpd: Disabling unused power domains
+[    7.132546] Freeing unused kernel image (initmem) memory: 1416K
+[    7.132728] Kernel memory protection not selected by kernel config.
+[    7.132954] Run /init as init process
+[    7.133084]   with arguments:
+[    7.133189]     /init
+[    7.133307]   with environment:
+[    7.133417]     HOME=/
+[    7.133536]     TERM=linux
+
+>>> V821 rv32 mainline on A27 (S-mode, own OpenSBI via FEL).
+TMR_A=7.67
+TMR_B=12.77
+CLK_REG_NOW=0x84000000
+CPU_A=12.88
+CPU_B=14.52 (2000-iteration shell loop)
+>>> clk_summary:
+                                 enable  prepare  protect                                duty  hardware                            connection
+   clock                          count    count    count        rate   accuracy phase  cycle    enable   consumer                         id
+---------------------------------------------------------------------------------------------------------------------------------------------
+>>> interactive shell (busybox):
+
+/ # 
+>>> SHELL on A27!
+
+>>> done
